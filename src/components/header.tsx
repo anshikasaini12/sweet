@@ -12,7 +12,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { LogIn, LogOut, User as UserIcon, ChefHat } from 'lucide-react';
+import { LogIn, LogOut, User as UserIcon, ChefHat, LayoutDashboard } from 'lucide-react';
 
 export function Header() {
   const { user, logout } = useAuth();
@@ -26,6 +26,15 @@ export function Header() {
         </Link>
         
         <div className="flex items-center gap-4">
+          {user?.role === 'admin' && (
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/admin">
+                <LayoutDashboard className="mr-2 h-4 w-4" />
+                Dashboard
+              </Link>
+            </Button>
+          )}
+
           {user ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
